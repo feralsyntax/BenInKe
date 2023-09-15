@@ -7,7 +7,7 @@
         <div class="padding-lg">
             <br>
             <span *ngIf="pinned">
-                <h1 class="col1" id="featuredTitle"><a routerLink="/poems/{{pinned.category}}/{{pinned.title}}/read/{{pinned.id}}">{{pinned.title}}</a> <br> <span class="col2 sm">{{pinned.uploaded | date}}</span></h1>
+                <h1 class="col1" id="featuredTitle"><a routerLink="/poems/read/{{pinned.id}}">{{pinned.title}}</a> <br> <span class="col2 sm">{{pinned.uploaded | date}}</span></h1>
                 <p [innerHTML]="pinned.description | truncate:[460, '...']"></p>
             </span>
         </div>
@@ -25,8 +25,8 @@
             <div class="col-lg-6" *ngFor="let p of poems">
                 <div class="card mb-3">
                     <div class="text-center" >
-                        <h2 class="f-sm card-title text-center zoom poemTitle"> 
-                            <a routerLink="/poems/{{p.category}}/{{p.title}}/read/{{p.id}}">
+                        <h2 class="f-sm card-title text-center poemTitle"> 
+                            <a routerLink="/poems/read/{{p.id}}">
                                 <img class="img-fluid card-img-top rounded-start shadow pic" src="{{p.cover}}"  alt="" priority> 
                                 {{p.title}}
                             </a> 

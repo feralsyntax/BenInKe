@@ -7,7 +7,7 @@ import { ResultsComponent } from './components/results/results.component';
 
 const routes: Routes = [
   { path: '', component: PoemsComponent },
-  { path: ':id/:id/read/:id', component: ReadComponent },
+  { path: 'read/:id', component: ReadComponent },
   { path: 'all', component: AllPoemsComponent },
   { path: 'related/category/:id', component: ResultsComponent },
   { path: 'related/date/:id', component: ResultsComponent },];

@@ -52,6 +52,8 @@ export class ReadComponent implements OnInit {
   commentLikes: any;
   commentReplies: any;
   storyId: any;
+  chapterId = '';
+  poemId = '';
 
   constructor(
     private _bottomSheet: MatBottomSheet,

@@ -7,6 +7,7 @@ import { User } from '../../../classes/user/user';
 import { AdminPoetryService } from '../../../services/poetry/poetry.service';
 import { Poem } from 'src/app/classes/poem/poem';
 import { Subject, takeUntil } from 'rxjs';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 
 @Component({
@@ -39,6 +40,30 @@ export class EditPoemComponent implements OnInit, OnDestroy {
     private adminPoetry:AdminPoetryService,
 
   ) { }
+
+  config: AngularEditorConfig = {
+    editable: true,
+    spellcheck: true,
+    height: '15rem',
+    minHeight: '5rem',
+    placeholder: 'Enter text here...',
+    translate: 'no',
+    customClasses: [
+      {
+        name: "quote",
+        class: "quote",
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: "titleText",
+        class: "titleText",
+        tag: "h1",
+      },
+    ]
+  }
 
   ngOnInit(): void {
     this.editor = new Editor();

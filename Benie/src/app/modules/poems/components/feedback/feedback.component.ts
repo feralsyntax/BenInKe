@@ -15,12 +15,13 @@ export class FeedbackComponent implements OnInit {
   noInput = true;
   liked = 'like';
   @Input() poemId: any;
+  @Input() storyId: any;
+  @Input() chapterId: any;
+  @Input() commentId: any;
   @Input() likes: any;
   @Input() comments: any;
   @Input() likePoem: (data: any) => void;
   @Input() commentPoem: (data: any) => void;
-  storyId = '';
-  chapterId = '';
 
   constructor(
     private _bottomSheet: MatBottomSheet,

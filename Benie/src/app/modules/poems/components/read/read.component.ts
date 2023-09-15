@@ -32,6 +32,9 @@ export class ReadComponent implements OnInit {
   likes: any;
   comments: any;
   poemId: any;
+  commentId: '';
+  storyId: '';
+  chapterId: '';
   topComments: any;
   commentLikes: any;
   commentReplies: any;

@@ -1,9 +1,9 @@
 <app-nav [poems]="allPoems"></app-nav>
 <div class="row shadow" *ngIf="poems.length">
-    <div class="col-lg-8">
+    <div class="col-lg-7">
         <img src="{{pinned.cover}}" id="pinned" class=" w-100" alt="">
     </div>
-    <div class="col-lg-4 bg-light">
+    <div class="col-lg-5 bg-light">
         <div class="padding-lg">
             <br>
             <span *ngIf="pinned">
@@ -27,7 +27,6 @@
                     <div class="text-center" >
                         <h2 class="f-sm card-title text-center poemTitle"> 
                             <a routerLink="/poems/read/{{p.id}}">
-                                <img class="img-fluid card-img-top rounded-start shadow pic" src="{{p.cover}}"  alt="" priority> 
                                 {{p.title}}
                             </a> 
                         </h2>

@@ -6,7 +6,6 @@ import { Subject } from 'rxjs';
 import { User } from '../../../classes/user/user';
 import { MessageService } from '../../../services/errors/message.service';
 import { AuthService } from '../../services/auth/auth.service';
-import { NgPasswordValidatorOptions } from 'ng-password-validator';
 
 @Component({
   selector: 'app-reg-form',
@@ -34,24 +33,6 @@ export class RegFormComponent implements OnInit {
   ngOnInit(): void {
     this.confirmPass();
   }
-  options: NgPasswordValidatorOptions = {
-    placement: 'right',
-    type: 'popup',
-    'custom-class': 'custom-class',
-    rules: {
-      'password': {
-          'type': "range",
-          'min': 8,
-          'max': 25,
-      },
-      "include-symbol": true,
-      "include-number": true,
-      "include-lowercase-characters": true,
-      "include-uppercase-characters": true,
-    },
-    shadow: true,
-    offset: 15,
-  };
 
   isValid(event: boolean): void {
     console.log(event);

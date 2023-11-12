@@ -134,10 +134,10 @@
             </h3>
             <p>{{story.description}}</p>
             <span>
-              <mat-chip-list aria-label="Categories">
+              <mat-chip-listbox class="mat-mdc-chip-set-stacked" aria-label="Categories">
                 <mat-chip color="primary" selected routerLink="/stories/related/category/{{story.category}}">{{story.category}}</mat-chip>
                 <mat-chip color="accent" selected routerLink="/stories/related/genre/{{story.genre}}">{{story.genre}}</mat-chip>
-              </mat-chip-list>
+              </mat-chip-listbox>
             </span>
             <br>
             <p class="sm">

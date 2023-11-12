@@ -267,8 +267,8 @@ textarea{
     font-family:monospace;
 }
 .pic{
-    max-width:140px;
-    max-height:60px;
+    max-width:70px;
+    max-height:35px;
 }
 .feat{
     width: 100px;
@@ -393,3 +393,5 @@ textarea{
         height:250px;
     }
 }
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

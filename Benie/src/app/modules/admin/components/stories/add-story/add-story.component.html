@@ -99,7 +99,7 @@
 
                   <mat-form-field class="example-chip-list" appearance="fill">
                     <mat-label>Tags</mat-label>
-                    <mat-chip-list #allTags aria-label="Tag selection">
+                    <mat-chip-listbox #allTags aria-label="Tag selection">
                       <mat-chip *ngFor="let t of tags" (removed)="remove(t)">
                         {{t.name}}
                         <button matChipRemove>
@@ -111,7 +111,7 @@
                              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                              [matChipInputAddOnBlur]="addOnBlur"
                              (matChipInputTokenEnd)="add($event)">
-                    </mat-chip-list>
+                    </mat-chip-listbox>
                   </mat-form-field>
                   
                

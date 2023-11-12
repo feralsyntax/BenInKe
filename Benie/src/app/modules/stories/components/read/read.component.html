@@ -73,11 +73,11 @@
                                         <span>
                                             <p>{{story.description}}</p>
                                             <span>
-                                                <mat-chip-list aria-label="Categories">
+                                                <mat-chip-listbox aria-label="Categories">
                                                     <mat-chip class="margin-md" color="primary" selected routerLink="/stories/related/category/{{story.category}}">{{story.category}}</mat-chip>
                                                     &nbsp;&nbsp;
                                                     <mat-chip class="margin-md" color="accent" selected routerLink="/stories/related/genre/{{story.genre}}">{{story.genre}}</mat-chip>
-                                                </mat-chip-list>
+                                                </mat-chip-listbox>
                                             </span>
                                             <br>
                                             <span>
@@ -92,7 +92,7 @@
                                                 </p>
                                             </span>
                                             <hr>
-                                            <span>
+                                            <span *ngIf="storyComments.length">
                                                 <app-feedback [storyComments]="storyComments" [storyId]="storyId" [likeStory]="likeStory" [storyLikes]="storyLikes" [commentStory]="commentStory"></app-feedback>
                                             </span>
                                         </span>
@@ -107,7 +107,7 @@
         </div>
     </div>
     <br>
-                        <app-comments [storyId]="storyId" [storyComments]="storyComments" [topComments]="topComments" [likeComment]="likeComment"  [commentId]="commentId"></app-comments> 
+                        <app-comments *ngIf="topComments.length" [storyId]="storyId" [storyComments]="storyComments" [topComments]="topComments" [likeComment]="likeComment"  [commentId]="commentId"></app-comments> 
                    
     <br><br>
     

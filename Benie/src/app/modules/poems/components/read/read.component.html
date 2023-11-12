@@ -86,7 +86,7 @@
         </div>
     </span>
     <br>
-    <div class="container-fluid">
+    <div class="container-fluid" *ngIf="comments.length">
         <small>
             <span>
                 <app-comments [poemId]="poemId" [trackByFn]="trackByFn" [comments]="comments" [topComments]="topComments" [likeComment]="likeComment" [replyComment]="replyComment"></app-comments>

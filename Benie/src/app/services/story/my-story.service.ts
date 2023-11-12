@@ -19,6 +19,7 @@ export class MyStoryService {
   chapPages = apiURL + 'chapter/pages/';
   chapDet = apiURL + 'chapter/details/';
   allReacts = apiURL + 'reactions/all';
+  addReact = apiURL + 'story/reactions/add';
   storyReacts = apiURL + 'story/reactions/';
   storyFeeds = apiURL + 'story/feedbacks/';
   allFeeds = apiURL + 'feedbacks/all';
@@ -63,7 +64,7 @@ export class MyStoryService {
     return this.handler.handleGET<any>(this.allReacts);
   }
   addReaction(data: any): Observable<any>{
-    return this.handler.handlePOST<any>(this.allReacts, data);
+    return this.handler.handlePOST<any>(this.addReact, data);
   }
   getStoryReactions(id: number): Observable<any>{
     return this.handler.handleGET<any>(this.storyReacts + id);

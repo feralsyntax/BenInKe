@@ -21,7 +21,7 @@ export class StoryService {
   chapDet = apiURL + 'chapter/details/';
   updateChap = adminURL + 'chapter/update/';
   reactDet = adminURL + 'reaction/details/';
-  addFeed = apiURL + 'feedbacks/all';
+  addFeed = apiURL + 'story/feedbacks/add';
   feedDet = adminURL + 'feedback/details/';
   addChapPage = adminURL + 'pages/add';
   allPages = adminURL + 'pages/all';

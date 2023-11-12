@@ -5,9 +5,6 @@
             <form #likeForm="ngForm" (ngSubmit)="(likePoem(likeForm.value))">
                 <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
                 <input type="number" name="poem" ngModel style="display:none" [(ngModel)]="poemId">
-                <input type="number" name="comment" ngModel style="display:none" [(ngModel)]="commentId">
-                <input type="number" name="chapter" ngModel style="display:none" [(ngModel)]="chapterId">
-                <input type="number" name="story" ngModel style="display:none" [(ngModel)]="storyId">
                 <button style="margin:1.5%;" mat-raised-button color="primary" type="submit">
                     <i class="fa-solid fa-star"></i> Like <span class="sm text-warning">{{likes.length}} likes</span>
                 </button> 
@@ -19,8 +16,6 @@
             <form #commentForm="ngForm" (ngSubmit)="commentPoem(commentForm.value)" (mouseover)="onKey($event)" (keydown)="onKey($event)" (keypress)="onKey($event)" (keyup)="onKey($event)">
                 <mat-form-field appearance="fill">
                     <mat-label class="bg-light" color="accent">Comment <span class="sm col2">{{comments.length}} comments</span></mat-label>
-                    <input type="text" name="story" ngModel style="display:none" [(ngModel)]="storyId">
-                    <input type="text" name="chapter" ngModel style="display:none" [(ngModel)]="chapterId">
                     <input type="text" name="poem" ngModel style="display:none" [(ngModel)]="poemId">
                     <textarea class="textarea" style="font-size:larger;" type="text" matInput ngModel name="comment"></textarea>
                 </mat-form-field>

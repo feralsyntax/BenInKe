@@ -16,8 +16,6 @@ export class FeedbackComponent implements OnInit {
   @Input() likeStory: (data: Story) => void;
   @Input() commentStory: (data: Story) => void;
   @Input() storyId: any;
-  @Input() poemId: '';
-  @Input() chapterId: '';
   @Input() commentId: any;
   @Input() storyLikes: any;
   @Input() storyComments: any;

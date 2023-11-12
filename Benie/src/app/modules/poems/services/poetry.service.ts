@@ -14,8 +14,8 @@ export class PoetryService {
   pastPoems = api + 'poems/past/';
   pinned = api + 'poem/pinned';
   related = api + 'poems/related/';
-  like = api + 'reactions/all';
-  comment = api + 'feedbacks/all';
+  like = api + 'poem/reactions/add';
+  comment = api + 'poem/feedbacks/add';
   reacts = api + 'poem/reactions/';
   feeds = api + 'poem/feedbacks/';
   replies = api + 'replies/all';

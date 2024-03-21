@@ -4,7 +4,8 @@
         <div class="col-md-4">
             <form #likeForm="ngForm" (ngSubmit)="(likePoem(likeForm.value))">
                 <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
-                <input type="number" name="poem" ngModel style="display:none" [(ngModel)]="poemId">
+                poem id: {{poemId}}
+                <input type="number" name="poem" ngModel [(ngModel)]="poemId">
                 <button style="margin:1.5%;" mat-raised-button color="primary" type="submit">
                     <i class="fa-solid fa-star"></i> Like <span class="sm text-warning">{{likes.length}} likes</span>
                 </button> 

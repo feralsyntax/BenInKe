@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ReqHandlerService } from 'src/app/helpers/requests/req-handler.service';
+import { environment } from 'src/environments/environment';
 
-const api = 'http://127.0.0.1:8000/api/';
-// const api = 'https://ben-in-ke-backend-nvp1.vercel.app/api/';
+const api = `${environment.baseURL}/api/`;
 
 @Injectable({
-  providedIn: 'any'
+  providedIn: 'any',
 })
 export class PoetryService {
   allPoems = api + 'poems/all';
@@ -23,49 +23,47 @@ export class PoetryService {
   comReply = api + 'feedback/replies/';
   commentDet = api + 'feedback/details/';
 
-  constructor(
-    private handler: ReqHandlerService,
-  ) { }
-  getAllPoems(): Observable<any>{
-    return this.handler.handleGET<any>(this.allPoems)
+  constructor(private handler: ReqHandlerService) {}
+  getAllPoems(): Observable<any> {
+    return this.handler.handleGET<any>(this.allPoems);
   }
-  getPinnedPoems(): Observable<any>{
-    return this.handler.handleGET<any>(this.pinned)
+  getPinnedPoems(): Observable<any> {
+    return this.handler.handleGET<any>(this.pinned);
   }
-  getRelatedPoems(category: string): Observable<any>{
-    return this.handler.handleGET<any>(this.related + category)
+  getRelatedPoems(category: string): Observable<any> {
+    return this.handler.handleGET<any>(this.related + category);
   }
-  getPoemDetails(id: number): Observable<any>{
-    return this.handler.handleGET<any>(this.poemDet + id)
+  getPoemDetails(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.poemDet + id);
   }
-  searchByDate(poemDate: string): Observable<any>{
-    return this.handler.handleGET<any>(this.pastPoems + poemDate)
+  searchByDate(poemDate: string): Observable<any> {
+    return this.handler.handleGET<any>(this.pastPoems + poemDate);
   }
-  likePoem(data: any):Observable<any>{
-    return this.handler.handlePOST<any>(this.like, data)
+  likePoem(data: any): Observable<any> {
+    return this.handler.handlePOST<any>(this.like, data);
   }
-  commentPoem(data: any):Observable<any>{
-    return this.handler.handlePOST<any>(this.comment, data)
+  commentPoem(data: any): Observable<any> {
+    return this.handler.handlePOST<any>(this.comment, data);
   }
-  poemLikes(id: number):Observable<any>{
-    return this.handler.handleGET<any>(this.reacts + id)
+  poemLikes(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.reacts + id);
   }
-  poemComments(id: number):Observable<any>{
-    return this.handler.handleGET<any>(this.feeds + id)
+  poemComments(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.feeds + id);
   }
-  likeComment(data: any):Observable<any>{
-    return this.handler.handlePOST<any>(this.like, data)
+  likeComment(data: any): Observable<any> {
+    return this.handler.handlePOST<any>(this.like, data);
   }
-  replyComment(data: any):Observable<any>{
-    return this.handler.handlePOST<any>(this.replies, data)
+  replyComment(data: any): Observable<any> {
+    return this.handler.handlePOST<any>(this.replies, data);
   }
-  commentLikes(id: number):Observable<any>{
-    return this.handler.handleGET<any>(this.comLike + id)
+  commentLikes(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.comLike + id);
   }
-  commentReplies(id: number):Observable<any>{
-    return this.handler.handleGET<any>(this.comReply + id)
+  commentReplies(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.comReply + id);
   }
-  commentDetails(id: number):Observable<any>{
-    return this.handler.handleGET<any>(this.commentDet + id)
+  commentDetails(id: number): Observable<any> {
+    return this.handler.handleGET<any>(this.commentDet + id);
   }
 }

@@ -2,14 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ReqHandlerService } from 'src/app/helpers/requests/req-handler.service';
+import { environment } from 'src/environments/environment';
 
-// const apiURL = 'https://ben-in-ke-backend-nvp1.vercel.app/api/';
-// const adminURL = 'https://ben-in-ke-backend-nvp1.vercel.app/api/admin/';
-const apiURL = 'http://127.0.0.1:8000/api/';
-const adminURL = 'http://127.0.0.1:8000/api/admin/'
+const apiURL = `${environment.baseURL}/api/`;
+const adminURL = `${environment.baseURL}/api/admin/`;
 
 @Injectable({
-  providedIn: 'any'
+  providedIn: 'any',
 })
 export class StoryService {
   addSt = adminURL + 'stories/add';
@@ -35,104 +34,101 @@ export class StoryService {
   addCont = apiURL + 'contacts/add';
   contactDet = adminURL + 'contact/details/';
 
-  constructor(
-    private handler: ReqHandlerService,
-    private http: HttpClient,
-  ) { }
-  getAllContacts(): Observable<any>{
+  constructor(private handler: ReqHandlerService, private http: HttpClient) {}
+  getAllContacts(): Observable<any> {
     return this.handler.handleGET<any>(this.contact);
   }
-  addContact(data: any): Observable<any>{
+  addContact(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addCont, data);
   }
-  getContactDetails(id: any): Observable<any>{
+  getContactDetails(id: any): Observable<any> {
     return this.handler.handleGET<any>(this.contactDet + id);
   }
-  deleteContact(id: number): Observable<any>{
+  deleteContact(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.contactDet + id);
   }
-  addNotif(data: any): Observable<any>{
+  addNotif(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.notifs, data);
   }
-  addSub(data: any): Observable<any>{
+  addSub(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.sub, data);
   }
-  addStory(data: any): Observable<any>{
+  addStory(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addSt, data);
   }
-  editStory(id: number, data: any): Observable<any>{
+  editStory(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.updateSt + id, data);
   }
-  deleteStory(id: number): Observable<any>{
+  deleteStory(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.updateSt + id);
   }
-  addTags(data: any): Observable<any>{
+  addTags(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addTag, data);
   }
-  editTags(id: number, data: any): Observable<any>{
+  editTags(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.tagDet + id, data);
   }
-  getTagDetails(id: number): Observable<any>{
+  getTagDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.tagDet + id);
   }
-  getSubscriberDetails(id: number): Observable<any>{
+  getSubscriberDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.subDet + id);
   }
-  deleteSubscriber(id: number): Observable<any>{
+  deleteSubscriber(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.subDet + id);
   }
-  getNotificationDetails(id: number): Observable<any>{
+  getNotificationDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.notifDet + id);
   }
-  editNotification(id: number, data: any): Observable<any>{
+  editNotification(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.notifDet + id, data);
   }
-  deleteNotification(id: number): Observable<any>{
+  deleteNotification(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.notifDet + id);
   }
-  deleteTags(id: number): Observable<any>{
+  deleteTags(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.tagDet + id);
   }
-  addChapter(data: any): Observable<any>{
+  addChapter(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addChap, data);
   }
-  editChapter(id: number, data: any): Observable<any>{
+  editChapter(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.updateChap + id, data);
   }
-  deleteChapter(id: number): Observable<any>{
+  deleteChapter(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.updateChap + id);
   }
-  getAllPages(): Observable<any>{
+  getAllPages(): Observable<any> {
     return this.handler.handleGET<any>(this.allPages);
   }
-  addPage(data: any): Observable<any>{
+  addPage(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addChapPage, data);
   }
-  editPage(id: number, data: any): Observable<any>{
+  editPage(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.updatePage + id, data);
   }
-  deletePage(id: number): Observable<any>{
+  deletePage(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.updatePage + id);
   }
-  getReactionDetails(id: number): Observable<any>{
+  getReactionDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.reactDet + id);
   }
-  deleteReaction(id: number): Observable<any>{
+  deleteReaction(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.reactDet + id);
   }
-  addFeedback(data: any): Observable<any>{
+  addFeedback(data: any): Observable<any> {
     return this.handler.handlePOST<any>(this.addFeed, data);
   }
-  getFeedDetails(id: number): Observable<any>{
+  getFeedDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.feedDet + id);
   }
-  editFeedback(id: number, data: any): Observable<any>{
+  editFeedback(id: number, data: any): Observable<any> {
     return this.handler.handlePUT<any>(this.feedDet + id, data);
   }
-  deleteFeedback(id: number): Observable<any>{
+  deleteFeedback(id: number): Observable<any> {
     return this.handler.handleDEL<any>(this.feedDet + id);
   }
-  getPageDetails(id: number): Observable<any>{
+  getPageDetails(id: number): Observable<any> {
     return this.handler.handleGET<any>(this.pageDet + id);
   }
 }

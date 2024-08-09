@@ -1,5 +1,9 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
-import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef, MatBottomSheet } from '@angular/material/bottom-sheet';
+import {
+  MAT_BOTTOM_SHEET_DATA,
+  MatBottomSheetRef,
+  MatBottomSheet,
+} from '@angular/material/bottom-sheet';
 import * as Notiflix from 'notiflix';
 import { Feedback } from 'src/app/classes/feedback/feedback';
 import { Reaction } from 'src/app/classes/reaction/reaction';
@@ -10,7 +14,7 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
 @Component({
   selector: 'app-comments',
   templateUrl: './comments.component.html',
-  styleUrls: ['./comments.component.css']
+  styleUrls: ['./comments.component.css'],
 })
 export class CommentsComponent implements OnInit {
   @Input() topComments: any;
@@ -25,28 +29,26 @@ export class CommentsComponent implements OnInit {
 
   constructor(
     private _bottomSheet: MatBottomSheet,
-    private poetryService:PoetryService,
-    private storyService:MyStoryService,
-  ) { }
+    private poetryService: PoetryService,
+    private storyService: MyStoryService
+  ) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
   public trackByFn = (index, item): void => {
     return item.id;
-  }
+  };
   copyComment = (text: any): void => {
-    localStorage.removeItem("commentId");
-    localStorage.setItem("commentId",text);
+    localStorage.removeItem('commentId');
+    localStorage.setItem('commentId', text);
     this.commentId = localStorage.getItem('commentId');
-  }
+  };
   replyBottomSheet(): void {
     setTimeout(() => {
       this._bottomSheet.open(RepliesBottomSheet, {
-        data: {myId: this.commentId, sId: this.storyId},
+        data: { myId: this.commentId, sId: this.storyId },
       });
-    },100)
+    }, 100);
   }
-
 }
 
 @Component({
@@ -60,75 +62,79 @@ export class RepliesBottomSheet implements OnInit {
   showRep = false;
   liked = 'like';
   cReplies: any;
-  storyId = this.data.sId;
+  storyId: any = null;
   poemId = '';
   commentId: any;
 
   constructor(
-    @Inject(MAT_BOTTOM_SHEET_DATA) public data: {myId: any, sId: any},
+    @Inject(MAT_BOTTOM_SHEET_DATA) public data: { myId: any; sId: any },
     private _bottomSheetRef: MatBottomSheetRef<RepliesBottomSheet>,
-    private poetryService:PoetryService,
-    ) {}
+    private poetryService: PoetryService
+  ) {}
 
   openLink(event: MouseEvent): void {
     this._bottomSheetRef.dismiss();
     event.preventDefault();
   }
 
-  ngOnInit(){
+  ngOnInit() {
     this.commentDetails();
     this.commentFeedbacks();
+
+    if (this.data) {
+      this.storyId = this.data.sId;
+    }
   }
-  copyComment(text: any){
+  copyComment(text: any) {
     setTimeout(() => {
-      localStorage.removeItem("commentId");
-      localStorage.setItem("commentId",text);
-      this.commentId = localStorage.getItem("commentId");
+      localStorage.removeItem('commentId');
+      localStorage.setItem('commentId', text);
+      this.commentId = localStorage.getItem('commentId');
       this.commentFeeds(this.commentId);
-    },1000)
+    }, 1000);
   }
-  commentFeeds(id: any){
+  commentFeeds(id: any) {
     this.poetryService.commentReplies(id).subscribe({
       next: (res) => {
         this.cReplies = res;
-      }
-    })
+      },
+    });
   }
-  commentFeedbacks(){
+  commentFeedbacks() {
     this.poetryService.commentReplies(this.data.myId).subscribe({
       next: (res) => {
         this.cReplies = res;
-      }
-    })
+      },
+    });
   }
 
-  commentDetails(){
-    Notiflix.Loading.pulse('fetching details...')
+  commentDetails() {
+    Notiflix.Loading.pulse('fetching details...');
     this.poetryService.commentDetails(this.data.myId).subscribe({
       next: (res) => {
         Notiflix.Loading.remove();
         this.det = res;
-      }
-    })
+      },
+    });
   }
   replyComment = (data: any): void => {
-    Notiflix.Loading.pulse('posting reply...')
+    Notiflix.Loading.pulse('posting reply...');
     setTimeout(() => {
-      Notiflix.Notify.success("reply added!");
+      Notiflix.Notify.success('reply added!');
       Notiflix.Loading.remove();
-    },1000)
+    }, 1000);
     this.poetryService.replyComment(data).subscribe({
       next: (res) => {
         this.ngOnInit();
-      }
-    })
-  }
-  toggleRep(){
+      },
+    });
+  };
+  toggleRep() {
     this.showRep = true;
   }
-  closeRep(){
+  closeRep() {
     setTimeout(() => {
       this.showRep = false;
-    },5)
+    }, 5);
   }
 }

@@ -11,14 +11,14 @@ import { StoryService } from '../../../services/story/story.service';
 @Component({
   selector: 'app-edit-page',
   templateUrl: './edit-page.component.html',
-  styleUrls: ['./edit-page.component.css']
+  styleUrls: ['./edit-page.component.css'],
 })
 export class EditPageComponent implements OnInit {
   delConfirmed: boolean = false;
   currentUser!: User;
-  @Input() selected: any
+  @Input() selected: any;
   showData: boolean = false;
-  hideContent: boolean= false;
+  hideContent: boolean = false;
   showEdit: boolean = false;
   @Input() chaps: any;
   editor: Editor;
@@ -26,14 +26,9 @@ export class EditPageComponent implements OnInit {
   details!: any;
   chapDetails: any;
   chapDes = new FormControl('');
-  pageForm = this.fb.group({
-    title: [''],
-    description: [''],
-    first_published: [''],
-    story: [0],
-  })
+  pageForm: any = null;
   htmlContent = '';
-  htmlContentWithoutStyles='';
+  htmlContentWithoutStyles = '';
   values = '';
   counted: any;
   limitReached: boolean = false;
@@ -48,84 +43,91 @@ export class EditPageComponent implements OnInit {
     translate: 'no',
     customClasses: [
       {
-        name: "quote",
-        class: "quote",
+        name: 'quote',
+        class: 'quote',
       },
       {
         name: 'redText',
-        class: 'redText'
+        class: 'redText',
       },
       {
-        name: "titleText",
-        class: "titleText",
-        tag: "h1",
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
       },
-    ]
-  }
-  showHTML(){
-    this.htmlContentWithoutStyles=document.getElementById("htmlDiv").innerHTML;
+    ],
+  };
+  showHTML() {
+    this.htmlContentWithoutStyles =
+      document.getElementById('htmlDiv').innerHTML;
   }
 
   constructor(
-    private service:StoryService,
-    private auth:AuthService,
-    private storiesService:MyStoryService,
-    private fb: FormBuilder,
-
-  ) { }
+    private service: StoryService,
+    private auth: AuthService,
+    private storiesService: MyStoryService,
+    private fb: FormBuilder
+  ) {}
 
   ngOnInit(): void {
     this.editor = new Editor();
     // this.pageForm.push(this.description.control(''));
     // const html = toHTML(schema);
     this.itemDetails();
-    if(this.auth.currentUserValue){
+    if (this.auth.currentUserValue) {
       this.currentUser = this.auth.currentUserValue;
-    }else{
+    } else {
       !this.currentUser;
     }
     this.storiesService.getAllStories().subscribe({
       next: (res) => {
         this.stories = res;
-      }
-    })
+      },
+    });
+
+    this.fb.group({
+      title: [''],
+      description: [''],
+      first_published: [''],
+      story: [0],
+    });
   }
-  editItem(data: any){
-    this.service.editPage(this.selected,data).subscribe({
+  editItem(data: any) {
+    this.service.editPage(this.selected, data).subscribe({
       next: (res) => {
         Notiflix.Notify.success('Updated!');
         this.ngOnInit();
-      }
-    })
+      },
+    });
   }
-  itemDetails(){
+  itemDetails() {
     Notiflix.Loading.dots('Loading...');
     this.service.getPageDetails(this.selected).subscribe({
       next: (res) => {
         Notiflix.Loading.remove();
         this.details = res;
-      }
-    })
+      },
+    });
   }
-  delete(){
-    Notiflix.Loading.arrows('Deleting... please wait.')
+  delete() {
+    Notiflix.Loading.arrows('Deleting... please wait.');
     this.service.deletePage(this.selected).subscribe({
       next: (res) => {
         Notiflix.Report.success(
-          "Deleted!",
+          'Deleted!',
           'The page was deleted successfully.',
-          'Great',
-        )
+          'Great'
+        );
         Notiflix.Loading.remove();
-      }
-    })
+      },
+    });
   }
-  delWarn(){
+  delWarn() {
     Notiflix.Confirm.show(
       'Confirm delete',
-      "Are you sure you want to delete this page? This action cannot be undone",
+      'Are you sure you want to delete this page? This action cannot be undone',
       "I'm sure",
-      "Take me back",
+      'Take me back',
       () => {
         this.delConfirmed = true;
         this.delete();
@@ -133,35 +135,35 @@ export class EditPageComponent implements OnInit {
       },
       () => {
         Notiflix.Report.success(
-          "Aborted!",
-          "You have cancelled the delete request. In case you did so by mistake, please make a new request.",
-          'Great',
-        )
+          'Aborted!',
+          'You have cancelled the delete request. In case you did so by mistake, please make a new request.',
+          'Great'
+        );
         this.delConfirmed = false;
       }
-    )
+    );
   }
   redirect = (): void => {
     setTimeout(() => {
       this.openForm();
-    }, 250)
-  }
+    }, 250);
+  };
   openForm = (): void => {
     this.showData = true;
     this.hideContent = true;
     this.showEdit = false;
-  }
-  reload(){
+  };
+  reload() {
     setTimeout(() => {
       location.reload();
-    }, 250)
+    }, 250);
   }
   countWords(str) {
     const arr = str.split(' ');
-  
-    this.counted = arr.filter(word => word !== '').length;
+
+    this.counted = arr.filter((word) => word !== '').length;
     let words = document.getElementById('wordCount').textContent;
-    if(words < '200' || words == '200'){
+    if (words < '200' || words == '200') {
       this.limitReached = true;
     } else {
       this.limitReached = false;

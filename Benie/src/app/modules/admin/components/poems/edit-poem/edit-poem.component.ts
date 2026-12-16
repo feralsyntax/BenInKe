@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Editor } from 'ngx-editor';
 import * as Notiflix from 'notiflix';
 import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
@@ -14,6 +14,7 @@ import { AngularEditorConfig } from '@kolkov/angular-editor';
     selector: 'app-edit-poem',
     templateUrl: './edit-poem.component.html',
     styleUrls: ['./edit-poem.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditPoemComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Editor } from 'ngx-editor';
 import * as Notiflix from 'notiflix';
@@ -8,6 +8,7 @@ import { StoryService } from '../../../services/story/story.service';
     selector: 'app-add-chapter',
     templateUrl: './add-chapter.component.html',
     styleUrls: ['./add-chapter.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddChapterComponent implements OnInit, OnDestroy {
@@ -67,6 +68,7 @@ export class AddChapterComponent implements OnInit, OnDestroy {
 @Component({
     selector: 'dialog-form',
     templateUrl: 'dialog.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DialogForm {

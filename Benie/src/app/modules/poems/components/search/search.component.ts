@@ -1,5 +1,5 @@
 import { P } from '@angular/cdk/keycodes';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { PoetryService } from '../../services/poetry.service';
 
@@ -7,6 +7,7 @@ import { PoetryService } from '../../services/poetry.service';
     selector: 'app-search',
     templateUrl: './search.component.html',
     styleUrls: ['./search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SearchComponent implements OnInit {

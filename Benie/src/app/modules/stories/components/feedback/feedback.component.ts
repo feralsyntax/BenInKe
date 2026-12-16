@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetRef, MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import * as Notiflix from 'notiflix';
 import { Story } from 'src/app/classes/story/story';
@@ -11,6 +11,7 @@ import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
     selector: 'app-feedback',
     templateUrl: './feedback.component.html',
     styleUrls: ['./feedback.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FeedbackComponent implements OnInit {
@@ -49,6 +50,7 @@ export class FeedbackComponent implements OnInit {
 @Component({
     selector: 'bottom-sheet-overview-example-sheet',
     templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ShareBottomSheet {
@@ -79,6 +81,7 @@ export class ShareBottomSheet {
 @Component({
     selector: 'follow-bottom-sheet',
     templateUrl: 'follow.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FollowAlt2BottomSheet {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormBuilder } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Editor } from 'ngx-editor';
@@ -12,6 +12,7 @@ import { StoryService } from '../../../services/story/story.service';
     selector: 'app-edit-notification',
     templateUrl: './edit-notification.component.html',
     styleUrls: ['./edit-notification.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditNotificationComponent implements OnInit {

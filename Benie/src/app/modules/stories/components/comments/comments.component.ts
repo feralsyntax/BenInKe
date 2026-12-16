@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   MAT_BOTTOM_SHEET_DATA,
   MatBottomSheetRef,
@@ -15,6 +15,7 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
     selector: 'app-comments',
     templateUrl: './comments.component.html',
     styleUrls: ['./comments.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CommentsComponent implements OnInit {
@@ -55,6 +56,7 @@ export class CommentsComponent implements OnInit {
 @Component({
     selector: 'feedback-bottom-sheet',
     templateUrl: 'replies.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RepliesBottomSheet implements OnInit {

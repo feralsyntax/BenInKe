@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { Subscriber } from 'src/app/classes/subscriber/subscriber';
 import { StoryService } from 'src/app/modules/admin/services/story/story.service';
@@ -8,6 +8,7 @@ import { MyErrorStateMatcher } from '../../admin/auth/services/matcher/matcher.s
     selector: 'app-subscribe',
     templateUrl: './subscribe.component.html',
     styleUrls: ['./subscribe.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SubscribeComponent implements OnInit {

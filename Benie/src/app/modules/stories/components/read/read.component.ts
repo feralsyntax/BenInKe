@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {MatBottomSheet, MatBottomSheetRef, MAT_BOTTOM_SHEET_DATA} from '@angular/material/bottom-sheet';
 import { NgOptimizedImage } from '@angular/common'
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { MyErrorStateMatcher } from 'src/app/modules/admin/auth/services/matcher
     selector: 'app-read',
     templateUrl: './read.component.html',
     styleUrls: ['./read.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReadComponent implements OnInit {
@@ -334,6 +335,7 @@ export class ReadComponent implements OnInit {
 @Component({
     selector: 'bottom-sheet-overview-example-sheet',
     templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BottomSheetOverviewExampleSheet {
@@ -364,6 +366,7 @@ export class BottomSheetOverviewExampleSheet {
 @Component({
     selector: 'follow-bottom-sheet',
     templateUrl: 'follow.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FollowBottomSheet {

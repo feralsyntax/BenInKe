@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { Subject, takeUntil } from 'rxjs';
@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth/auth.service';
     selector: 'app-reset-confirmed-form',
     templateUrl: './reset-confirmed-form.component.html',
     styleUrls: ['./reset-confirmed-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResetConfirmedFormComponent implements OnInit, OnDestroy {

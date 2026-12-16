@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
@@ -7,6 +7,7 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
     selector: 'app-results',
     templateUrl: './results.component.html',
     styleUrls: ['./results.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResultsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
@@ -6,6 +6,7 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
     selector: 'app-ongoing-stories',
     templateUrl: './ongoing-stories.component.html',
     styleUrls: ['./ongoing-stories.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OngoingStoriesComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { Subject, takeUntil } from 'rxjs';
@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth/auth.service';
     selector: 'app-change-pass-form',
     templateUrl: './change-pass-form.component.html',
     styleUrls: ['./change-pass-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChangePassFormComponent implements OnInit, OnDestroy {

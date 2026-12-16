@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Editor } from 'ngx-editor';
 import * as Notiflix from 'notiflix';
 import { Contact } from 'src/app/classes/contact/contact';
@@ -9,6 +9,7 @@ import { StoryService } from 'src/app/modules/admin/services/story/story.service
     selector: 'app-about',
     templateUrl: './about.component.html',
     styleUrls: ['./about.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AboutComponent implements OnInit {

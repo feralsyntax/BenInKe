@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { PoetryService } from './services/poetry.service';
 
@@ -6,6 +6,7 @@ import { PoetryService } from './services/poetry.service';
     selector: 'app-poems',
     templateUrl: './poems.component.html',
     styleUrls: ['./poems.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PoemsComponent implements OnInit {

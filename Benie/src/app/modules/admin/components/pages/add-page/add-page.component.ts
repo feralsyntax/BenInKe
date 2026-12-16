@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Editor } from 'ngx-editor';
@@ -9,6 +9,7 @@ import { StoryService } from '../../../services/story/story.service';
     selector: 'app-add-page',
     templateUrl: './add-page.component.html',
     styleUrls: ['./add-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddPageComponent implements OnInit {
@@ -108,6 +109,7 @@ export class AddPageComponent implements OnInit {
 @Component({
     selector: 'dialog-form',
     templateUrl: 'dialog.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PageDialogForm {

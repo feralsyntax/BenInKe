@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material/chips';
 import { StoryService } from '../../../services/story/story.service';
@@ -8,6 +8,7 @@ import * as Notiflix from 'notiflix';
     selector: 'app-add-story',
     templateUrl: './add-story.component.html',
     styleUrls: ['./add-story.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddStoryComponent implements OnInit {

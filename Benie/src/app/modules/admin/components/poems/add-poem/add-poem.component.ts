@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Editor } from 'ngx-editor';
 import * as Notiflix from 'notiflix';
@@ -8,6 +8,7 @@ import { AdminPoetryService } from '../../../services/poetry/poetry.service';
     selector: 'app-add-poem',
     templateUrl: './add-poem.component.html',
     styleUrls: ['./add-poem.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddPoemComponent implements OnInit, OnDestroy {

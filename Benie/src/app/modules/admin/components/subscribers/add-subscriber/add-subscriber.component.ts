@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
@@ -6,6 +6,7 @@ import { StoryService } from '../../../services/story/story.service';
     selector: 'app-add-subscriber',
     templateUrl: './add-subscriber.component.html',
     styleUrls: ['./add-subscriber.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddSubscriberComponent implements OnInit {

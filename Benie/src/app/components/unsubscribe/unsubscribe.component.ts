@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { MyErrorStateMatcher } from 'src/app/modules/admin/auth/services/matcher/matcher.service';
 import { UserService } from 'src/app/services/user/user.service';
@@ -7,6 +7,7 @@ import { UserService } from 'src/app/services/user/user.service';
     selector: 'app-unsubscribe',
     templateUrl: './unsubscribe.component.html',
     styleUrls: ['./unsubscribe.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UnsubscribeComponent implements OnInit {

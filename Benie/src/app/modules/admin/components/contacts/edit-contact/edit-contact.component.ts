@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 import { User } from '../../../classes/user/user';
@@ -8,6 +8,7 @@ import { StoryService } from '../../../services/story/story.service';
     selector: 'app-edit-contact',
     templateUrl: './edit-contact.component.html',
     styleUrls: ['./edit-contact.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditContactComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { ActivatedRoute } from '@angular/router';
 import * as Notiflix from 'notiflix';
@@ -13,6 +13,7 @@ import { PoetryService } from '../../services/poetry.service';
     selector: 'app-read',
     templateUrl: './read.component.html',
     styleUrls: ['./read.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReadComponent implements OnInit {
@@ -241,6 +242,7 @@ export class ReadComponent implements OnInit {
 @Component({
     selector: 'bottom-sheet-overview-example-sheet',
     templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BottomSheetOverviewExampleSheet {
@@ -270,6 +272,7 @@ export class BottomSheetOverviewExampleSheet {
 @Component({
     selector: 'follower-bottom-sheet',
     templateUrl: 'follow.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FollowerBottomSheet {

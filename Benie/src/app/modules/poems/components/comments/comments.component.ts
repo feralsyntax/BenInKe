@@ -10,9 +10,10 @@ import { AdminPoetryService } from 'src/app/modules/admin/services/poetry/poetry
 import { PoetryService } from '../../services/poetry.service';
 
 @Component({
-  selector: 'app-comments',
-  templateUrl: './comments.component.html',
-  styleUrls: ['./comments.component.css'],
+    selector: 'app-comments',
+    templateUrl: './comments.component.html',
+    styleUrls: ['./comments.component.css'],
+    standalone: false
 })
 export class CommentsComponent implements OnInit {
   panelOpenState = false;
@@ -52,9 +53,10 @@ export class CommentsComponent implements OnInit {
 }
 
 @Component({
-  selector: 'feedback-bottom-sheet',
-  templateUrl: 'replies.html',
-  styleUrls: ['./comments.component.css'],
+    selector: 'feedback-bottom-sheet',
+    templateUrl: 'replies.html',
+    styleUrls: ['./comments.component.css'],
+    standalone: false
 })
 export class RepliesBottomSheet implements OnInit {
   det: any;

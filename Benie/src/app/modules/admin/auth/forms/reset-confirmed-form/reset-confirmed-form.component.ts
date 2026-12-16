@@ -6,9 +6,10 @@ import { User } from '../../../classes/user/user';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
-  selector: 'app-reset-confirmed-form',
-  templateUrl: './reset-confirmed-form.component.html',
-  styleUrls: ['./reset-confirmed-form.component.css'],
+    selector: 'app-reset-confirmed-form',
+    templateUrl: './reset-confirmed-form.component.html',
+    styleUrls: ['./reset-confirmed-form.component.css'],
+    standalone: false
 })
 export class ResetConfirmedFormComponent implements OnInit, OnDestroy {
   authenticated: boolean = false;

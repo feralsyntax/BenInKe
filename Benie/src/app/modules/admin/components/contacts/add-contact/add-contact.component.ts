@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-add-contact',
-  templateUrl: './add-contact.component.html',
-  styleUrls: ['./add-contact.component.css']
+    selector: 'app-add-contact',
+    templateUrl: './add-contact.component.html',
+    styleUrls: ['./add-contact.component.css'],
+    standalone: false
 })
 export class AddContactComponent implements OnInit {
 

@@ -5,9 +5,10 @@ import { MyErrorStateMatcher } from '../admin/auth/services/matcher/matcher.serv
 import { StoryService } from '../admin/services/story/story.service';
 
 @Component({
-  selector: 'app-discussions',
-  templateUrl: './discussions.component.html',
-  styleUrls: ['./discussions.component.css']
+    selector: 'app-discussions',
+    templateUrl: './discussions.component.html',
+    styleUrls: ['./discussions.component.css'],
+    standalone: false
 })
 export class DiscussionsComponent implements OnInit {
   img = 'https://res.cloudinary.com/benie/image/upload/v1669953692/undraw_news_re_6uub_mtilyp.svg';
@@ -27,8 +28,9 @@ export class DiscussionsComponent implements OnInit {
 }
 
 @Component({
-  selector: 'follow-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follow-bottom-sheet',
+    templateUrl: 'follow.html',
+    standalone: false
 })
 export class FollowBottomSheet {
   currentSite = window.location.href;

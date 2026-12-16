@@ -5,9 +5,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-contact',
-  templateUrl: './edit-contact.component.html',
-  styleUrls: ['./edit-contact.component.css']
+    selector: 'app-edit-contact',
+    templateUrl: './edit-contact.component.html',
+    styleUrls: ['./edit-contact.component.css'],
+    standalone: false
 })
 export class EditContactComponent implements OnInit {
   details!: any;

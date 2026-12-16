@@ -8,9 +8,10 @@ import { StoryService } from 'src/app/modules/admin/services/story/story.service
 import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
 
 @Component({
-  selector: 'app-feedback',
-  templateUrl: './feedback.component.html',
-  styleUrls: ['./feedback.component.css']
+    selector: 'app-feedback',
+    templateUrl: './feedback.component.html',
+    styleUrls: ['./feedback.component.css'],
+    standalone: false
 })
 export class FeedbackComponent implements OnInit {
   @Input() likeStory: (data: Story) => void;
@@ -46,8 +47,9 @@ export class FeedbackComponent implements OnInit {
 }
 
 @Component({
-  selector: 'bottom-sheet-overview-example-sheet',
-  templateUrl: 'share.html',
+    selector: 'bottom-sheet-overview-example-sheet',
+    templateUrl: 'share.html',
+    standalone: false
 })
 export class ShareBottomSheet {
   storyLink = '';
@@ -75,8 +77,9 @@ export class ShareBottomSheet {
 }
 
 @Component({
-  selector: 'follow-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follow-bottom-sheet',
+    templateUrl: 'follow.html',
+    standalone: false
 })
 export class FollowAlt2BottomSheet {
   currentSite = window.location.href;

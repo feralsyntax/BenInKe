@@ -11,9 +11,10 @@ import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 
 @Component({
-  selector: 'app-edit-poem',
-  templateUrl: './edit-poem.component.html',
-  styleUrls: ['./edit-poem.component.css']
+    selector: 'app-edit-poem',
+    templateUrl: './edit-poem.component.html',
+    styleUrls: ['./edit-poem.component.css'],
+    standalone: false
 })
 export class EditPoemComponent implements OnInit, OnDestroy {
   delConfirmed: boolean = false;

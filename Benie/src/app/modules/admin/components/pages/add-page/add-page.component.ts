@@ -6,9 +6,10 @@ import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-add-page',
-  templateUrl: './add-page.component.html',
-  styleUrls: ['./add-page.component.css']
+    selector: 'app-add-page',
+    templateUrl: './add-page.component.html',
+    styleUrls: ['./add-page.component.css'],
+    standalone: false
 })
 export class AddPageComponent implements OnInit {
   @Input() chaps: any;
@@ -105,8 +106,9 @@ export class AddPageComponent implements OnInit {
 }
 
 @Component({
-  selector: 'dialog-form',
-  templateUrl: 'dialog.html',
+    selector: 'dialog-form',
+    templateUrl: 'dialog.html',
+    standalone: false
 })
 export class PageDialogForm {
   dialogOp: boolean = false;

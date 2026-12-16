@@ -10,9 +10,10 @@ import { StoryService } from 'src/app/modules/admin/services/story/story.service
 import { PoetryService } from '../../services/poetry.service';
 
 @Component({
-  selector: 'app-read',
-  templateUrl: './read.component.html',
-  styleUrls: ['./read.component.css']
+    selector: 'app-read',
+    templateUrl: './read.component.html',
+    styleUrls: ['./read.component.css'],
+    standalone: false
 })
 export class ReadComponent implements OnInit {
   authorImg = 'https://res.cloudinary.com/benie/image/upload/v1671555324/h02js8etvetdr5ctbmtf-removebg-preview_wge6nt.png';
@@ -238,8 +239,9 @@ export class ReadComponent implements OnInit {
 }
 
 @Component({
-  selector: 'bottom-sheet-overview-example-sheet',
-  templateUrl: 'share.html',
+    selector: 'bottom-sheet-overview-example-sheet',
+    templateUrl: 'share.html',
+    standalone: false
 })
 export class BottomSheetOverviewExampleSheet {
   storyLink = '';
@@ -266,8 +268,9 @@ export class BottomSheetOverviewExampleSheet {
 }
 
 @Component({
-  selector: 'follower-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follower-bottom-sheet',
+    templateUrl: 'follow.html',
+    standalone: false
 })
 export class FollowerBottomSheet {
 

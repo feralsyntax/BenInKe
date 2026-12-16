@@ -10,9 +10,10 @@ import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
 import { MyErrorStateMatcher } from 'src/app/modules/admin/auth/services/matcher/matcher.service';
 
 @Component({
-  selector: 'app-read',
-  templateUrl: './read.component.html',
-  styleUrls: ['./read.component.css']
+    selector: 'app-read',
+    templateUrl: './read.component.html',
+    styleUrls: ['./read.component.css'],
+    standalone: false
 })
 export class ReadComponent implements OnInit {
   msg = '';
@@ -331,8 +332,9 @@ export class ReadComponent implements OnInit {
 }
 
 @Component({
-  selector: 'bottom-sheet-overview-example-sheet',
-  templateUrl: 'share.html',
+    selector: 'bottom-sheet-overview-example-sheet',
+    templateUrl: 'share.html',
+    standalone: false
 })
 export class BottomSheetOverviewExampleSheet {
   storyLink = '';
@@ -360,8 +362,9 @@ export class BottomSheetOverviewExampleSheet {
 }
 
 @Component({
-  selector: 'follow-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follow-bottom-sheet',
+    templateUrl: 'follow.html',
+    standalone: false
 })
 export class FollowBottomSheet {
 

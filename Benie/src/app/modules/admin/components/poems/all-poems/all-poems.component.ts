@@ -6,9 +6,10 @@ import { AuthService } from '../../../auth/services/auth/auth.service';
 import { AdminPoetryService } from '../../../services/poetry/poetry.service';
 
 @Component({
-  selector: 'app-all-poems',
-  templateUrl: './all-poems.component.html',
-  styleUrls: ['./all-poems.component.css']
+    selector: 'app-all-poems',
+    templateUrl: './all-poems.component.html',
+    styleUrls: ['./all-poems.component.css'],
+    standalone: false
 })
 export class AllPoemsComponent implements OnInit {
   myList: any;

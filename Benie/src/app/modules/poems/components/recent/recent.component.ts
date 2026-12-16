@@ -3,9 +3,10 @@ import { Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
 
 @Component({
-  selector: 'app-recent',
-  templateUrl: './recent.component.html',
-  styleUrls: ['./recent.component.css']
+    selector: 'app-recent',
+    templateUrl: './recent.component.html',
+    styleUrls: ['./recent.component.css'],
+    standalone: false
 })
 export class RecentComponent implements OnInit {
   @Input() poems: any;

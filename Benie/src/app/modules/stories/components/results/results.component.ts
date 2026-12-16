@@ -4,9 +4,10 @@ import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
 @Component({
-  selector: 'app-results',
-  templateUrl: './results.component.html',
-  styleUrls: ['./results.component.css']
+    selector: 'app-results',
+    templateUrl: './results.component.html',
+    styleUrls: ['./results.component.css'],
+    standalone: false
 })
 export class ResultsComponent implements OnInit {
   related: any;

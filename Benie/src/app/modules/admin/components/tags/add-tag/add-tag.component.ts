@@ -3,9 +3,10 @@ import { StoryService } from '../../../services/story/story.service';
 import * as Notiflix from 'notiflix';
 
 @Component({
-  selector: 'app-add-tag',
-  templateUrl: './add-tag.component.html',
-  styleUrls: ['./add-tag.component.css']
+    selector: 'app-add-tag',
+    templateUrl: './add-tag.component.html',
+    styleUrls: ['./add-tag.component.css'],
+    standalone: false
 })
 export class AddTagComponent implements OnInit {
 

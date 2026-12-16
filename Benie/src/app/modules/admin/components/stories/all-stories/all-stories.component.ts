@@ -5,9 +5,10 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 
 @Component({
-  selector: 'app-all-stories',
-  templateUrl: './all-stories.component.html',
-  styleUrls: ['./all-stories.component.css']
+    selector: 'app-all-stories',
+    templateUrl: './all-stories.component.html',
+    styleUrls: ['./all-stories.component.css'],
+    standalone: false
 })
 export class AllStoriesComponent implements OnInit {
   myList: any;

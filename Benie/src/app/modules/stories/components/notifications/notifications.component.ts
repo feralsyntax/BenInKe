@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
 @Component({
-  selector: 'app-notifications',
-  templateUrl: './notifications.component.html',
-  styleUrls: ['./notifications.component.css']
+    selector: 'app-notifications',
+    templateUrl: './notifications.component.html',
+    styleUrls: ['./notifications.component.css'],
+    standalone: false
 })
 export class NotificationsComponent implements OnInit {
   @Input() latestNotifs: any;

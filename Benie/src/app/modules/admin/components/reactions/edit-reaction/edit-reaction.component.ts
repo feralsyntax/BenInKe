@@ -5,9 +5,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-reaction',
-  templateUrl: './edit-reaction.component.html',
-  styleUrls: ['./edit-reaction.component.css']
+    selector: 'app-edit-reaction',
+    templateUrl: './edit-reaction.component.html',
+    styleUrls: ['./edit-reaction.component.css'],
+    standalone: false
 })
 export class EditReactionComponent implements OnInit {
   details!: any;

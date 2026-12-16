@@ -4,9 +4,10 @@ import { MyErrorStateMatcher } from 'src/app/modules/admin/auth/services/matcher
 import { UserService } from 'src/app/services/user/user.service';
 
 @Component({
-  selector: 'app-unsubscribe',
-  templateUrl: './unsubscribe.component.html',
-  styleUrls: ['./unsubscribe.component.css']
+    selector: 'app-unsubscribe',
+    templateUrl: './unsubscribe.component.html',
+    styleUrls: ['./unsubscribe.component.css'],
+    standalone: false
 })
 export class UnsubscribeComponent implements OnInit {
   unsubbed = false;

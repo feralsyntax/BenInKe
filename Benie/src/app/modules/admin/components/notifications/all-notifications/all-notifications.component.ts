@@ -5,9 +5,10 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 
 @Component({
-  selector: 'app-all-notifications',
-  templateUrl: './all-notifications.component.html',
-  styleUrls: ['./all-notifications.component.css']
+    selector: 'app-all-notifications',
+    templateUrl: './all-notifications.component.html',
+    styleUrls: ['./all-notifications.component.css'],
+    standalone: false
 })
 export class AllNotificationsComponent implements OnInit {
   myList: any;

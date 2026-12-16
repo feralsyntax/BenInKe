@@ -6,9 +6,10 @@ import { AuthService } from '../../../auth/services/auth/auth.service';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-all-pages',
-  templateUrl: './all-pages.component.html',
-  styleUrls: ['./all-pages.component.css']
+    selector: 'app-all-pages',
+    templateUrl: './all-pages.component.html',
+    styleUrls: ['./all-pages.component.css'],
+    standalone: false
 })
 export class AllPagesComponent implements OnInit {
   myList: any;

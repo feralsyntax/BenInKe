@@ -5,9 +5,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-feedback',
-  templateUrl: './edit-feedback.component.html',
-  styleUrls: ['./edit-feedback.component.css']
+    selector: 'app-edit-feedback',
+    templateUrl: './edit-feedback.component.html',
+    styleUrls: ['./edit-feedback.component.css'],
+    standalone: false
 })
 export class EditFeedbackComponent implements OnInit {
   details!: any;

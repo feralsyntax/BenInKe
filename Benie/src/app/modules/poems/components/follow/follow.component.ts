@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-follow',
-  templateUrl: './follow.component.html',
-  styleUrls: ['./follow.component.css']
+    selector: 'app-follow',
+    templateUrl: './follow.component.html',
+    styleUrls: ['./follow.component.css'],
+    standalone: false
 })
 export class FollowComponent implements OnInit {
 

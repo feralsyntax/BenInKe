@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
 @Component({
-  selector: 'app-completed-stories',
-  templateUrl: './completed-stories.component.html',
-  styleUrls: ['./completed-stories.component.css']
+    selector: 'app-completed-stories',
+    templateUrl: './completed-stories.component.html',
+    styleUrls: ['./completed-stories.component.css'],
+    standalone: false
 })
 export class CompletedStoriesComponent implements OnInit {
   compStories: any;

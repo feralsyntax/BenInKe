@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-add-subscriber',
-  templateUrl: './add-subscriber.component.html',
-  styleUrls: ['./add-subscriber.component.css']
+    selector: 'app-add-subscriber',
+    templateUrl: './add-subscriber.component.html',
+    styleUrls: ['./add-subscriber.component.css'],
+    standalone: false
 })
 export class AddSubscriberComponent implements OnInit {
 

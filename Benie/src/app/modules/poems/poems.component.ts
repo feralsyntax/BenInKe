@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { PoetryService } from './services/poetry.service';
 
 @Component({
-  selector: 'app-poems',
-  templateUrl: './poems.component.html',
-  styleUrls: ['./poems.component.css']
+    selector: 'app-poems',
+    templateUrl: './poems.component.html',
+    styleUrls: ['./poems.component.css'],
+    standalone: false
 })
 export class PoemsComponent implements OnInit {
   poems: any;

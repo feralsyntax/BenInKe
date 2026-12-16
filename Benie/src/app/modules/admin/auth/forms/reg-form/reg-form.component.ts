@@ -8,9 +8,10 @@ import { MessageService } from '../../../services/errors/message.service';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
-  selector: 'app-reg-form',
-  templateUrl: './reg-form.component.html',
-  styleUrls: ['./reg-form.component.css']
+    selector: 'app-reg-form',
+    templateUrl: './reg-form.component.html',
+    styleUrls: ['./reg-form.component.css'],
+    standalone: false
 })
 export class RegFormComponent implements OnInit {
   authenticated: boolean = false;

@@ -6,9 +6,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-story',
-  templateUrl: './edit-story.component.html',
-  styleUrls: ['./edit-story.component.css']
+    selector: 'app-edit-story',
+    templateUrl: './edit-story.component.html',
+    styleUrls: ['./edit-story.component.css'],
+    standalone: false
 })
 export class EditStoryComponent implements OnInit {
   details!: any;

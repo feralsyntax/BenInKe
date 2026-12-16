@@ -6,9 +6,10 @@ import { User } from '../../../classes/user/user';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
-  selector: 'app-change-pass-form',
-  templateUrl: './change-pass-form.component.html',
-  styleUrls: ['./change-pass-form.component.css'],
+    selector: 'app-change-pass-form',
+    templateUrl: './change-pass-form.component.html',
+    styleUrls: ['./change-pass-form.component.css'],
+    standalone: false
 })
 export class ChangePassFormComponent implements OnInit, OnDestroy {
   values = '';

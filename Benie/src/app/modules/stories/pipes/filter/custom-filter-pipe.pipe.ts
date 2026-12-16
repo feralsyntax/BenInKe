@@ -1,8 +1,9 @@
 import { Pipe, PipeTransform, Injectable } from "@angular/core";
 
 @Pipe({
-  name: "filter",
-  pure: false
+    name: "filter",
+    pure: false,
+    standalone: false
 })
 @Injectable()
 export class CustomFilterPipe implements PipeTransform {

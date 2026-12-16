@@ -5,9 +5,10 @@ import { MyStoryService } from 'src/app/services/story/my-story.service';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 
 @Component({
-  selector: 'app-all-reactions',
-  templateUrl: './all-reactions.component.html',
-  styleUrls: ['./all-reactions.component.css']
+    selector: 'app-all-reactions',
+    templateUrl: './all-reactions.component.html',
+    styleUrls: ['./all-reactions.component.css'],
+    standalone: false
 })
 export class AllReactionsComponent implements OnInit {
   myList: any;

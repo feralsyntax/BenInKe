@@ -9,9 +9,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-chapter',
-  templateUrl: './edit-chapter.component.html',
-  styleUrls: ['./edit-chapter.component.css'],
+    selector: 'app-edit-chapter',
+    templateUrl: './edit-chapter.component.html',
+    styleUrls: ['./edit-chapter.component.css'],
+    standalone: false
 })
 export class EditChapterComponent implements OnInit, OnDestroy {
   delConfirmed: boolean = false;

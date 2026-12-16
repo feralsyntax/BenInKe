@@ -4,9 +4,10 @@ import { Poem } from 'src/app/classes/poem/poem';
 import { PoetryService } from '../../services/poetry.service';
 
 @Component({
-  selector: 'app-all-poems',
-  templateUrl: './all-poems.component.html',
-  styleUrls: ['./all-poems.component.css']
+    selector: 'app-all-poems',
+    templateUrl: './all-poems.component.html',
+    styleUrls: ['./all-poems.component.css'],
+    standalone: false
 })
 export class AllPoemsComponent implements OnInit {
   poems: any;

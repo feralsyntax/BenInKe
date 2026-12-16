@@ -2,9 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-related',
-  templateUrl: './related.component.html',
-  styleUrls: ['./related.component.css']
+    selector: 'app-related',
+    templateUrl: './related.component.html',
+    styleUrls: ['./related.component.css'],
+    standalone: false
 })
 export class RelatedComponent implements OnInit {
   @Input() topRelated: any;

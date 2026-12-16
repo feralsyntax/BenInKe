@@ -5,9 +5,10 @@ import { AuthService } from '../../services/auth/auth.service';
 import { MyErrorStateMatcher } from '../../services/matcher/matcher.service';
 
 @Component({
-  selector: 'app-reset-request-form',
-  templateUrl: './reset-request-form.component.html',
-  styleUrls: ['./reset-request-form.component.css'],
+    selector: 'app-reset-request-form',
+    templateUrl: './reset-request-form.component.html',
+    styleUrls: ['./reset-request-form.component.css'],
+    standalone: false
 })
 export class ResetRequestFormComponent implements OnInit {
   authenticated: boolean = false;

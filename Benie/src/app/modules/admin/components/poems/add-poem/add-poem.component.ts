@@ -5,9 +5,10 @@ import * as Notiflix from 'notiflix';
 import { AdminPoetryService } from '../../../services/poetry/poetry.service';
 
 @Component({
-  selector: 'app-add-poem',
-  templateUrl: './add-poem.component.html',
-  styleUrls: ['./add-poem.component.css']
+    selector: 'app-add-poem',
+    templateUrl: './add-poem.component.html',
+    styleUrls: ['./add-poem.component.css'],
+    standalone: false
 })
 export class AddPoemComponent implements OnInit, OnDestroy {
   value = 1;

@@ -5,9 +5,10 @@ import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-add-chapter',
-  templateUrl: './add-chapter.component.html',
-  styleUrls: ['./add-chapter.component.css']
+    selector: 'app-add-chapter',
+    templateUrl: './add-chapter.component.html',
+    styleUrls: ['./add-chapter.component.css'],
+    standalone: false
 })
 export class AddChapterComponent implements OnInit, OnDestroy {
   @Input() stories: any;
@@ -64,8 +65,9 @@ export class AddChapterComponent implements OnInit, OnDestroy {
 }
 
 @Component({
-  selector: 'dialog-form',
-  templateUrl: 'dialog.html',
+    selector: 'dialog-form',
+    templateUrl: 'dialog.html',
+    standalone: false
 })
 export class DialogForm {
   dialogOp: boolean = false;

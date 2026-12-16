@@ -9,9 +9,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-notification',
-  templateUrl: './edit-notification.component.html',
-  styleUrls: ['./edit-notification.component.css']
+    selector: 'app-edit-notification',
+    templateUrl: './edit-notification.component.html',
+    styleUrls: ['./edit-notification.component.css'],
+    standalone: false
 })
 export class EditNotificationComponent implements OnInit {
   delConfirmed: boolean = false;

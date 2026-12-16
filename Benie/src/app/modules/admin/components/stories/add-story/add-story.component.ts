@@ -5,9 +5,10 @@ import { StoryService } from '../../../services/story/story.service';
 import * as Notiflix from 'notiflix';
 
 @Component({
-  selector: 'app-add-story',
-  templateUrl: './add-story.component.html',
-  styleUrls: ['./add-story.component.css']
+    selector: 'app-add-story',
+    templateUrl: './add-story.component.html',
+    styleUrls: ['./add-story.component.css'],
+    standalone: false
 })
 export class AddStoryComponent implements OnInit {
   @Input() onNoClick: () => void;

@@ -5,9 +5,10 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-tag',
-  templateUrl: './edit-tag.component.html',
-  styleUrls: ['./edit-tag.component.css']
+    selector: 'app-edit-tag',
+    templateUrl: './edit-tag.component.html',
+    styleUrls: ['./edit-tag.component.css'],
+    standalone: false
 })
 export class EditTagComponent implements OnInit {
   details!: any;

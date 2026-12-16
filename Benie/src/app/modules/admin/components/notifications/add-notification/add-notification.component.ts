@@ -3,9 +3,10 @@ import * as Notiflix from 'notiflix';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-add-notification',
-  templateUrl: './add-notification.component.html',
-  styleUrls: ['./add-notification.component.css']
+    selector: 'app-add-notification',
+    templateUrl: './add-notification.component.html',
+    styleUrls: ['./add-notification.component.css'],
+    standalone: false
 })
 export class AddNotificationComponent implements OnInit {
   dialogOp: boolean = false;

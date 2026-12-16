@@ -5,9 +5,10 @@ import { StoryService } from 'src/app/modules/admin/services/story/story.service
 import { MyErrorStateMatcher } from '../../admin/auth/services/matcher/matcher.service';
 
 @Component({
-  selector: 'app-subscribe',
-  templateUrl: './subscribe.component.html',
-  styleUrls: ['./subscribe.component.css']
+    selector: 'app-subscribe',
+    templateUrl: './subscribe.component.html',
+    styleUrls: ['./subscribe.component.css'],
+    standalone: false
 })
 export class SubscribeComponent implements OnInit {
   matcher = new MyErrorStateMatcher();

@@ -1,51 +1,61 @@
 <app-nav [poems]="allPoems"></app-nav>
-<div class="row shadow" *ngIf="poems.length">
+@if (poems.length) {
+  <div class="row shadow">
     <div class="col-lg-7">
-        <img src="{{pinned.cover}}" id="pinned" class=" w-100" alt="">
+      <img src="{{pinned.cover}}" id="pinned" class=" w-100" alt="">
     </div>
     <div class="col-lg-5 bg-light">
-        <div class="padding-lg">
-            <br>
-            <span *ngIf="pinned">
-                <h1 class="col1" id="featuredTitle"><a routerLink="/poems/read/{{pinned.id}}">{{pinned.title}}</a> <br> <span class="col2 sm">{{pinned.uploaded | date}}</span></h1>
-                <p [innerHTML]="pinned.description | truncate:[460, '...']"></p>
+      <div class="padding-lg">
+        <br>
+          @if (pinned) {
+            <span>
+              <h1 class="col1" id="featuredTitle"><a routerLink="/poems/read/{{pinned.id}}">{{pinned.title}}</a> <br> <span class="col2 sm">{{pinned.uploaded | date}}</span></h1>
+              <p [innerHTML]="pinned.description | truncate:[460, '...']"></p>
             </span>
+          }
         </div>
-    </div>
-    <br>
-</div>
-<div class="container-fluid padding-xxl">
-    <br>
-    <div *ngIf="!poems.length" class="shadow padding-xxl" style="background-color:white;;"> 
-        <h1 class="text-center col1">No Poems Posted Yet</h1>
-    </div>
-    <div *ngIf="poems.length">
-        <h1 class="text-center col1">Latest Poems</h1>
-        <div class="row">
-            <div class="col-lg-6" *ngFor="let p of poems">
-                <div class="card mb-3">
+      </div>
+      <br>
+      </div>
+    }
+    <div class="container-fluid padding-xxl">
+      <br>
+        @if (!poems.length) {
+          <div class="shadow padding-xxl" style="background-color:white;;">
+            <h1 class="text-center col1">No Poems Posted Yet</h1>
+          </div>
+        }
+        @if (poems.length) {
+          <div>
+            <h1 class="text-center col1">Latest Poems</h1>
+            <div class="row">
+              @for (p of poems; track p) {
+                <div class="col-lg-6">
+                  <div class="card mb-3">
                     <div class="text-center" >
-                        <h2 class="f-sm card-title text-center poemTitle"> 
-                            <a routerLink="/poems/read/{{p.id}}">
-                                {{p.title}}
-                            </a> 
-                        </h2>
-                        <p class="card-text"> {{p.excerpt | truncate:[350, '...']}}</p>
+                      <h2 class="f-sm card-title text-center poemTitle">
+                        <a routerLink="/poems/read/{{p.id}}">
+                          {{p.title}}
+                        </a>
+                      </h2>
+                      <p class="card-text"> {{p.excerpt | truncate:[350, '...']}}</p>
                     </div>
                     <div class="card-footer text-center">
-                        <span class="col2 xsm">
-                            <a routerLink="/poems/related/date/{{p.uploaded|date: 'YYYY-MM-dd'}}" class="col2">{{p.uploaded | date}}</a> 
-                            <span> by </span> <a routerLink="/about" class="col2">Benson Langat</a> &nbsp;&nbsp;|&nbsp;&nbsp; 
-                            <a routerLink="/poems/related/category/{{p.category}}" class="col2">{{p.category}}</a>
-                        </span>
+                      <span class="col2 xsm">
+                        <a routerLink="/poems/related/date/{{p.uploaded|date: 'YYYY-MM-dd'}}" class="col2">{{p.uploaded | date}}</a>
+                        <span> by </span> <a routerLink="/about" class="col2">Benson Langat</a> &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <a routerLink="/poems/related/category/{{p.category}}" class="col2">{{p.category}}</a>
+                      </span>
                     </div>
+                  </div>
                 </div>
+              }
             </div>
+            <br>
+              <div class="text-center">
+                <button mat-raised-button class="w-75" color="primary" [routerLink]="'/poems/all'">{{count}} more poem(s)</button>
+              </div>
+            </div>
+          }
         </div>
-        <br>
-        <div class="text-center">
-            <button mat-raised-button class="w-75" color="primary" [routerLink]="'/poems/all'">{{count}} more poem(s)</button>
-        </div>
-    </div>
-</div>
-<app-poem-footer></app-poem-footer>
+        <app-poem-footer></app-poem-footer>

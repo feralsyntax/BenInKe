@@ -1,25 +1,26 @@
 <app-nav [titleValue]="titleValue" [searchResults]="searchResults" [searchText]="searchText"></app-nav>
 
 <mat-tab-group dynamicHeight>
-    <mat-tab label="All Stories">
-            <app-all-stories [searchText]="searchText" [searchResults]="searchResults"></app-all-stories>
-    </mat-tab>
-    <mat-tab label="Completed">
-        <app-completed-stories></app-completed-stories>
-    </mat-tab>
-    <mat-tab label="Ongoing">
-            <app-ongoing-stories></app-ongoing-stories>
-    </mat-tab>
-    <mat-tab>
-        <ng-template matTabLabel class="position-relative">
-          
-            Notifications &nbsp;&nbsp; <span *ngIf="latestNotifs.length" class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
-            <span class="visually-hidden">New alerts</span>
-         
-           </span>
-        </ng-template>
-        <app-notifications [latestNotifs]="latestNotifs" [notifs]="notifs"></app-notifications>
-    </mat-tab>
+  <mat-tab label="All Stories">
+    <app-all-stories [searchText]="searchText" [searchResults]="searchResults"></app-all-stories>
+  </mat-tab>
+  <mat-tab label="Completed">
+    <app-completed-stories></app-completed-stories>
+  </mat-tab>
+  <mat-tab label="Ongoing">
+    <app-ongoing-stories></app-ongoing-stories>
+  </mat-tab>
+  <mat-tab>
+    <ng-template matTabLabel class="position-relative">
+
+      Notifications &nbsp;&nbsp; @if (latestNotifs.length) {
+      <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+        <span class="visually-hidden">New alerts</span>
+      </span>
+    }
+  </ng-template>
+  <app-notifications [latestNotifs]="latestNotifs" [notifs]="notifs"></app-notifications>
+</mat-tab>
 </mat-tab-group>
 <br><br>
 <app-story-footer></app-story-footer>

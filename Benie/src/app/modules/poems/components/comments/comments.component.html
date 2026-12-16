@@ -1,102 +1,130 @@
 <div class="container-fluid">
-    <div class="row padding-lg">
-        <span class="text-center">
-            <h1>
-                <small class="text-primary xxl">{{topComments.length}}</small> 
-                of 
-                <small class="col1 xxl">{{comments.length}}</small> Comments
-            </h1>
-        </span>
-        <div class="col-lg-6" *ngFor="let tc of topComments; trackBy: trackByFn" >
-            <p class="shadow sm margin-lg padding-lg">
-                <span class="col2 smaller">
-                    <span>{{tc.date | dateAgo}}&nbsp;<i class="fa-regular fa-circle-user"></i></span>
-                    <span *ngIf="tc.commented_by">&nbsp;{{tc.commented_by}}</span>
-                    <span *ngIf="!tc.commented_by">&nbsp;Anonymous</span> 
-                </span> 
-                <br> 
-                <span *ngIf="tc.comment">{{tc.comment}}</span>
-                <span *ngIf="!tc.comment">Beautiful piece!</span> 
-                <span>
+  <div class="row padding-lg">
+    <span class="text-center">
+      <h1>
+        <small class="text-primary xxl">{{topComments.length}}</small>
+        of
+        <small class="col1 xxl">{{comments.length}}</small> Comments
+      </h1>
+    </span>
+    @for (tc of topComments; track trackByFn($index, tc)) {
+      <div class="col-lg-6" >
+        <p class="shadow sm margin-lg padding-lg">
+          <span class="col2 smaller">
+            <span>{{tc.date | dateAgo}}&nbsp;<i class="fa-regular fa-circle-user"></i></span>
+            @if (tc.commented_by) {
+              <span>&nbsp;{{tc.commented_by}}</span>
+            }
+            @if (!tc.commented_by) {
+              <span>&nbsp;Anonymous</span>
+            }
+          </span>
+          <br>
+            @if (tc.comment) {
+              <span>{{tc.comment}}</span>
+            }
+            @if (!tc.comment) {
+              <span>Beautiful piece!</span>
+            }
+            <span>
+              <span>
+                <form #likeCForm="ngForm" (ngSubmit)="(likeComment(likeCForm.value))">
+                  <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
+                  <input type="number" name="comment" ngModel style="display:none" [(ngModel)]="tc.id">
+                  <span>
+                    <button class="btn col1 btn-sm" type="submit">
+                      <i class="fa-solid fa-star col1"></i> <span class="sm"> Like</span>
+                    </button>
+                    <span class="sm col2"> {{tc.likes}} likes</span>
+                  </span>
+                </form>
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <button class="btn btn-sm col1" type="button" (click)="copy(tc.id);openBottomSheet()">
+                <i class="fa-regular fa-comment col1"></i> <span class="sm"> Reply </span>
+                &nbsp;&nbsp;
+              </button>
+              <span>
+                <span class="sm col2">
+                  <a type="button" (click)="copy(tc.id);openBottomSheet()"> &nbsp;<span class="sm">@if (tc.replies) {
+                    <span>{{tc.replies}}</span>
+                    }@if (!tc.replies) {
+                    <span>0</span>
+                  } replies</span></a>
+                </span>
+              </span>
+            </span>
+            <br>
+            </p>
+          </div>
+        }
+      </div>
+      <mat-accordion>
+        <mat-expansion-panel id="expansion" (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="col1">
+              View all
+            </mat-panel-title>
+            <mat-panel-description class="col1">
+              {{comments.length}} comments
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <div class="row">
+            @for (c of comments; track c) {
+              <div class="col-md-6">
+                <span class="divide smaller">
+                  <span class="col2">
+                    <span>{{c.date | dateAgo}} </span>
+                    <span><i class="fa-regular fa-circle-user"></i></span>
+                    @if (c.commented_by) {
+                      <span>&nbsp;{{c.commented_by}}</span>
+                    }
+                    @if (!c.commented_by) {
+                      <span>&nbsp;Anonymous</span>
+                    }
+                  </span>
+                </span>
+                <p class="sm margin-lg padding-lg">
+                  <span class="smaller">
+                    @if (c.comment) {
+                      <span>{{c.comment}}</span>
+                    }
+                    @if (!c.comment) {
+                      <span>Beautiful poem!</span>
+                    }
+                  </span>
+                  <span>
                     <span>
-                        <form #likeCForm="ngForm" (ngSubmit)="(likeComment(likeCForm.value))">
-                            <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
-                            <input type="number" name="comment" ngModel style="display:none" [(ngModel)]="tc.id">
-                            <span>
-                                <button class="btn col1 btn-sm" type="submit"> 
-                                    <i class="fa-solid fa-star col1"></i> <span class="sm"> Like</span>
-                                </button>  
-                                <span class="sm col2"> {{tc.likes}} likes</span>
-                            </span>
-                        </form> 
+                      <form #likeCForm="ngForm" (ngSubmit)="(likeComment(likeCForm.value))">
+                        <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
+                        <input type="number" name="comment" ngModel style="display:none" [(ngModel)]="c.id">
+                        <span>
+                          <button class="btn col1 btn-sm" type="submit">
+                            <i class="fa-solid fa-star col1"></i> <span class="sm"> Like</span>
+                          </button>
+                          <span class="sm col2"> {{c.likes}} likes</span>
+                        </span>
+                      </form>
                     </span>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <button class="btn btn-sm col1" type="button" (click)="copy(tc.id);openBottomSheet()">
-                        <i class="fa-regular fa-comment col1"></i> <span class="sm"> Reply </span> 
-                        &nbsp;&nbsp; 
-                    </button> 
-                    <span> 
-                        <span class="sm col2"> 
-                            <a type="button" (click)="copy(tc.id);openBottomSheet()"> &nbsp;<span class="sm"><span *ngIf="tc.replies">{{tc.replies}}</span><span *ngIf="!tc.replies">0</span> replies</span></a>
-                        </span>
+                    <button class="btn btn-sm col1" type="button" (click)="copy(c.id);openBottomSheet()">
+                      <i class="fa-regular fa-comment col1"></i> <span class="sm"> Reply </span>
+                      &nbsp;&nbsp;
+                    </button>
+                    <span>
+                      <span class="sm col2">
+                        <a type="button" (click)="copy(c.id);openBottomSheet()"> &nbsp;<span class="sm">@if (c.replies) {
+                          <span>{{c.replies}}</span>
+                          }@if (!c.replies) {
+                          <span>0</span>
+                        } replies</span></a>
+                      </span>
                     </span>
-                </span>
-                <br>
-            </p>
-        </div>
-    </div>
-    <mat-accordion>
-        <mat-expansion-panel id="expansion" (opened)="panelOpenState = true" (closed)="panelOpenState = false">
-            <mat-expansion-panel-header>
-                <mat-panel-title class="col1">
-                    View all
-                </mat-panel-title>
-                <mat-panel-description class="col1">
-                {{comments.length}} comments
-                </mat-panel-description>
-            </mat-expansion-panel-header>
-            <div class="row">
-                <div class="col-md-6" *ngFor="let c of comments">
-                    <span class="divide smaller">
-                        <span class="col2">
-                            <span>{{c.date | dateAgo}} </span> 
-                            <span><i class="fa-regular fa-circle-user"></i></span> 
-                            <span *ngIf="c.commented_by">&nbsp;{{c.commented_by}}</span>
-                            <span *ngIf="!c.commented_by">&nbsp;Anonymous</span>
-                        </span> 
-                    </span> 
-                    <p class="sm margin-lg padding-lg">
-                        <span class="smaller">
-                            <span *ngIf="c.comment">{{c.comment}}</span> 
-                            <span *ngIf="!c.comment">Beautiful poem!</span>
-                        </span> 
-                        <span>
-                            <span>
-                                <form #likeCForm="ngForm" (ngSubmit)="(likeComment(likeCForm.value))">
-                                    <input type="text" name="like" ngModel style="display:none" [(ngModel)]="liked">
-                                    <input type="number" name="comment" ngModel style="display:none" [(ngModel)]="c.id">
-                                    <span>
-                                        <button class="btn col1 btn-sm" type="submit"> 
-                                            <i class="fa-solid fa-star col1"></i> <span class="sm"> Like</span>
-                                        </button>  
-                                        <span class="sm col2"> {{c.likes}} likes</span>
-                                    </span>
-                                </form> 
-                            </span> 
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                            <button class="btn btn-sm col1" type="button" (click)="copy(c.id);openBottomSheet()"> 
-                                <i class="fa-regular fa-comment col1"></i> <span class="sm"> Reply </span> 
-                                &nbsp;&nbsp; 
-                            </button> 
-                            <span> 
-                                <span class="sm col2"> 
-                                    <a type="button" (click)="copy(c.id);openBottomSheet()"> &nbsp;<span class="sm"><span *ngIf="c.replies">{{c.replies}}</span><span *ngIf="!c.replies">0</span> replies</span></a>
-                                </span>
-                            </span>
-                        </span>
-                    </p>
-                </div>
-            </div>
+                  </span>
+                </p>
+              </div>
+            }
+          </div>
         </mat-expansion-panel>
-    </mat-accordion>      
-</div>
+      </mat-accordion>
+    </div>

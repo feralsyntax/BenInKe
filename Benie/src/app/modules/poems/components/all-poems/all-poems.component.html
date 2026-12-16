@@ -1,29 +1,35 @@
 
 <app-nav [poems]="poems"></app-nav>
 <div class="container">
-    <div class="row padding-lg">
-        <h1 class="text-center">All <small class="text-primary xxl">{{poems.length}}</small> Poems</h1>
-        <div class="col-lg-6 padding-xl" *ngFor="let p of poems | paginate: { id:'allPoemsPage', itemsPerPage: tableSize, currentPage: page, totalItems: count}; let i = index">
-            <small class="divide col2">
-                <span>published</span> 
-                &nbsp;
-                <a routerLink="/poems/related/date/{{p.uploaded | date: 'YYYY-MM-dd'}}" class="col2">{{p.uploaded | date}}</a> 
-                &nbsp;&nbsp; <span>in</span> &nbsp;
-                <a routerLink="/poems/related/category/{{p.category}}" class="col2">{{p.category}}</a>
-            </small>
-            <a routerLink="/poems/read/{{p.id}}"><img src="{{p.cover}}" id="cover" alt=""></a>
-            <h1 class="text-primary">
-                <a routerLink="/poems/read/{{p.id}}">{{p.title}}</a>
-            </h1>
-            <p>{{p.excerpt}}</p>
-        </div>
-        <div class="d-flex justify-content-center" *ngIf="poems">
-            <pagination-controls id="allPoemsPage" previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)"></pagination-controls>
-          </div>
-    </div>
-    <br><br>
+  <div class="row padding-lg">
+    <h1 class="text-center">All <small class="text-primary xxl">{{poems.length}}</small> Poems</h1>
+    @for (p of poems | paginate: { id:'allPoemsPage', itemsPerPage: tableSize, currentPage: page, totalItems: count}; track p; let i = $index) {
+      <div class="col-lg-6 padding-xl">
+        <small class="divide col2">
+          <span>published</span>
+          &nbsp;
+          <a routerLink="/poems/related/date/{{p.uploaded | date: 'YYYY-MM-dd'}}" class="col2">{{p.uploaded | date}}</a>
+          &nbsp;&nbsp; <span>in</span> &nbsp;
+          <a routerLink="/poems/related/category/{{p.category}}" class="col2">{{p.category}}</a>
+        </small>
+        <a routerLink="/poems/read/{{p.id}}"><img src="{{p.cover}}" id="cover" alt=""></a>
+        <h1 class="text-primary">
+          <a routerLink="/poems/read/{{p.id}}">{{p.title}}</a>
+        </h1>
+        <p>{{p.excerpt}}</p>
+      </div>
+    }
+    @if (poems) {
+      <div class="d-flex justify-content-center">
+        <pagination-controls id="allPoemsPage" previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)"></pagination-controls>
+      </div>
+    }
+  </div>
+  <br><br>
 </div>
-<div *ngIf="poems.length" style="background-color:whitesmoke;" class="padding-lg">
+@if (poems.length) {
+  <div style="background-color:whitesmoke;" class="padding-lg">
     <app-search></app-search>
-</div>
+  </div>
+}
 <app-poem-footer></app-poem-footer>

@@ -10,10 +10,10 @@ import { AdminPoetryService } from 'src/app/modules/admin/services/poetry/poetry
 import { PoetryService } from '../../services/poetry.service';
 
 @Component({
-    selector: 'app-comments',
-    templateUrl: './comments.component.html',
-    styleUrls: ['./comments.component.css'],
-    standalone: false
+  selector: 'app-comments',
+  templateUrl: './comments.component.html',
+  styleUrls: ['./comments.component.css'],
+  standalone: false,
 })
 export class CommentsComponent implements OnInit {
   panelOpenState = false;
@@ -25,7 +25,7 @@ export class CommentsComponent implements OnInit {
   liked = 'like';
   selectedId: any;
   showRep = false;
-  @Input() trackByFn: () => void;
+  @Input() trackByFn: (index: number, comment: any) => any;
   commentReplies: any;
   @Input() poemId: any;
   details: any;
@@ -33,7 +33,7 @@ export class CommentsComponent implements OnInit {
   constructor(
     private poetryService: PoetryService,
     private _bottomSheet: MatBottomSheet,
-    private adminPoetry: AdminPoetryService
+    private adminPoetry: AdminPoetryService,
   ) {}
 
   ngOnInit(): void {}
@@ -53,10 +53,10 @@ export class CommentsComponent implements OnInit {
 }
 
 @Component({
-    selector: 'feedback-bottom-sheet',
-    templateUrl: 'replies.html',
-    styleUrls: ['./comments.component.css'],
-    standalone: false
+  selector: 'feedback-bottom-sheet',
+  templateUrl: 'replies.html',
+  styleUrls: ['./comments.component.css'],
+  standalone: false,
 })
 export class RepliesBottomSheet implements OnInit {
   det: any;
@@ -70,7 +70,7 @@ export class RepliesBottomSheet implements OnInit {
     @Inject(MAT_BOTTOM_SHEET_DATA) public data: { myId: any; pId: any },
     private _bottomSheetRef: MatBottomSheetRef<RepliesBottomSheet>,
     private adminPoetry: AdminPoetryService,
-    private poetryService: PoetryService
+    private poetryService: PoetryService,
   ) {}
 
   openLink(event: MouseEvent): void {

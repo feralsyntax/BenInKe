@@ -1,7 +1,7 @@
 {
   "hosting": {
     "site": "janja",
-    "public": "Benie/dist",
+    "public": "Benie/dist/benie/browser",
     "ignore": [
       "firebase.json",
       "**/.*",

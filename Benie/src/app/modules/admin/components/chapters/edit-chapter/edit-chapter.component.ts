@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Editor, schema, toDoc, toHTML } from 'ngx-editor';
@@ -9,9 +9,11 @@ import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-chapter',
-  templateUrl: './edit-chapter.component.html',
-  styleUrls: ['./edit-chapter.component.css'],
+    selector: 'app-edit-chapter',
+    templateUrl: './edit-chapter.component.html',
+    styleUrls: ['./edit-chapter.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EditChapterComponent implements OnInit, OnDestroy {
   delConfirmed: boolean = false;

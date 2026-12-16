@@ -1,13 +1,15 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Notiflix from 'notiflix';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 import { User } from '../../../classes/user/user';
 import { StoryService } from '../../../services/story/story.service';
 
 @Component({
-  selector: 'app-edit-feedback',
-  templateUrl: './edit-feedback.component.html',
-  styleUrls: ['./edit-feedback.component.css']
+    selector: 'app-edit-feedback',
+    templateUrl: './edit-feedback.component.html',
+    styleUrls: ['./edit-feedback.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EditFeedbackComponent implements OnInit {
   details!: any;

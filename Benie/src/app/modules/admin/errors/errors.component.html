@@ -1,5 +1,8 @@
 
-<div *ngIf="messageS.messages.length" class="color-two" >
-    
-    <button *ngFor="let error of messageS.messages" color="warn" mat-raised-button type="button" class="white margin">{{error}}</button>
-</div>
+@if (messageS.messages.length) {
+  <div class="color-two" >
+    @for (error of messageS.messages; track error) {
+      <button color="warn" mat-raised-button type="button" class="white margin">{{error}}</button>
+    }
+  </div>
+}

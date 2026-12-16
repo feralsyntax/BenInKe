@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
@@ -7,9 +7,11 @@ import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
 @Component({
-  selector: 'app-story-pages',
-  templateUrl: './story-pages.component.html',
-  styleUrls: ['./story-pages.component.css']
+    selector: 'app-story-pages',
+    templateUrl: './story-pages.component.html',
+    styleUrls: ['./story-pages.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StoryPagesComponent implements OnInit {
   values = '';
@@ -280,8 +282,10 @@ export class StoryPagesComponent implements OnInit {
 }
 
 @Component({
-  selector: 'bottom-sheet-overview-example-sheet',
-  templateUrl: 'share.html',
+    selector: 'bottom-sheet-overview-example-sheet',
+    templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StoryDialog {
   storyLink = '';
@@ -311,8 +315,10 @@ export class StoryDialog {
 }
 
 @Component({
-  selector: 'follow-bottom-sheet',
-  templateUrl: 'follow-alt.html',
+    selector: 'follow-bottom-sheet',
+    templateUrl: 'follow-alt.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FollowAltBottomSheet {
   currentSite = window.location.href;

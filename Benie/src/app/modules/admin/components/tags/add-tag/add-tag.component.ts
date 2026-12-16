@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { StoryService } from '../../../services/story/story.service';
 import * as Notiflix from 'notiflix';
 
 @Component({
-  selector: 'app-add-tag',
-  templateUrl: './add-tag.component.html',
-  styleUrls: ['./add-tag.component.css']
+    selector: 'app-add-tag',
+    templateUrl: './add-tag.component.html',
+    styleUrls: ['./add-tag.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AddTagComponent implements OnInit {
 

@@ -1,11 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
 
 @Component({
-  selector: 'app-recent',
-  templateUrl: './recent.component.html',
-  styleUrls: ['./recent.component.css']
+    selector: 'app-recent',
+    templateUrl: './recent.component.html',
+    styleUrls: ['./recent.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RecentComponent implements OnInit {
   @Input() poems: any;

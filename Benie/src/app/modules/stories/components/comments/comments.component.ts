@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   MAT_BOTTOM_SHEET_DATA,
   MatBottomSheetRef,
@@ -12,9 +12,11 @@ import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 
 @Component({
-  selector: 'app-comments',
-  templateUrl: './comments.component.html',
-  styleUrls: ['./comments.component.css'],
+    selector: 'app-comments',
+    templateUrl: './comments.component.html',
+    styleUrls: ['./comments.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CommentsComponent implements OnInit {
   @Input() topComments: any;
@@ -52,8 +54,10 @@ export class CommentsComponent implements OnInit {
 }
 
 @Component({
-  selector: 'feedback-bottom-sheet',
-  templateUrl: 'replies.html',
+    selector: 'feedback-bottom-sheet',
+    templateUrl: 'replies.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RepliesBottomSheet implements OnInit {
   storyLink = '';

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { PoetryService } from 'src/app/modules/poems/services/poetry.service';
@@ -6,9 +6,11 @@ import { AuthService } from '../../../auth/services/auth/auth.service';
 import { AdminPoetryService } from '../../../services/poetry/poetry.service';
 
 @Component({
-  selector: 'app-all-poems',
-  templateUrl: './all-poems.component.html',
-  styleUrls: ['./all-poems.component.css']
+    selector: 'app-all-poems',
+    templateUrl: './all-poems.component.html',
+    styleUrls: ['./all-poems.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AllPoemsComponent implements OnInit {
   myList: any;

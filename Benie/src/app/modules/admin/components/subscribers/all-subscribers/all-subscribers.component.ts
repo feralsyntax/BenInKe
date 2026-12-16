@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { MyStoryService } from 'src/app/services/story/my-story.service';
 import { AuthService } from '../../../auth/services/auth/auth.service';
 
 @Component({
-  selector: 'app-all-subscribers',
-  templateUrl: './all-subscribers.component.html',
-  styleUrls: ['./all-subscribers.component.css']
+    selector: 'app-all-subscribers',
+    templateUrl: './all-subscribers.component.html',
+    styleUrls: ['./all-subscribers.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AllSubscribersComponent implements OnInit {
   myList: any;

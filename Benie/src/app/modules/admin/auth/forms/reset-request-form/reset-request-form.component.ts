@@ -1,13 +1,15 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
 import { AuthService } from '../../services/auth/auth.service';
 import { MyErrorStateMatcher } from '../../services/matcher/matcher.service';
 
 @Component({
-  selector: 'app-reset-request-form',
-  templateUrl: './reset-request-form.component.html',
-  styleUrls: ['./reset-request-form.component.css'],
+    selector: 'app-reset-request-form',
+    templateUrl: './reset-request-form.component.html',
+    styleUrls: ['./reset-request-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ResetRequestFormComponent implements OnInit {
   authenticated: boolean = false;

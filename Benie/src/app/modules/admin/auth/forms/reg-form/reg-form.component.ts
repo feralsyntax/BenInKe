@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MyErrorStateMatcher } from '../../services/matcher/matcher.service';
 import { Router } from '@angular/router';
 import * as Notiflix from 'notiflix';
@@ -8,9 +8,11 @@ import { MessageService } from '../../../services/errors/message.service';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
-  selector: 'app-reg-form',
-  templateUrl: './reg-form.component.html',
-  styleUrls: ['./reg-form.component.css']
+    selector: 'app-reg-form',
+    templateUrl: './reg-form.component.html',
+    styleUrls: ['./reg-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RegFormComponent implements OnInit {
   authenticated: boolean = false;

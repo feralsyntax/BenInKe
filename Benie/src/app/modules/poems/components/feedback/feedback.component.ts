@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import * as Notiflix from 'notiflix';
 import { Subscriber } from 'src/app/classes/subscriber/subscriber';
@@ -6,9 +6,11 @@ import { MyErrorStateMatcher } from 'src/app/modules/admin/auth/services/matcher
 import { StoryService } from 'src/app/modules/admin/services/story/story.service';
 
 @Component({
-  selector: 'app-feedback',
-  templateUrl: './feedback.component.html',
-  styleUrls: ['./feedback.component.css']
+    selector: 'app-feedback',
+    templateUrl: './feedback.component.html',
+    styleUrls: ['./feedback.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FeedbackComponent implements OnInit {
   values = '';
@@ -45,8 +47,10 @@ export class FeedbackComponent implements OnInit {
 }
 
 @Component({
-  selector: 'feedback-bottom-sheet',
-  templateUrl: 'share.html',
+    selector: 'feedback-bottom-sheet',
+    templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FeedbackBottomSheet {
   storyLink = '';
@@ -73,8 +77,10 @@ export class FeedbackBottomSheet {
 }
 
 @Component({
-  selector: 'follow-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follow-bottom-sheet',
+    templateUrl: 'follow.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FollowBottomSheet {
   followImg = 'https://res.cloudinary.com/benie/image/upload/v1668273866/Humaaans_-_Space_xjvahn.png';

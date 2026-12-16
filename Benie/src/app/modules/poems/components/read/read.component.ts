@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { ActivatedRoute } from '@angular/router';
 import * as Notiflix from 'notiflix';
@@ -10,9 +10,11 @@ import { StoryService } from 'src/app/modules/admin/services/story/story.service
 import { PoetryService } from '../../services/poetry.service';
 
 @Component({
-  selector: 'app-read',
-  templateUrl: './read.component.html',
-  styleUrls: ['./read.component.css']
+    selector: 'app-read',
+    templateUrl: './read.component.html',
+    styleUrls: ['./read.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ReadComponent implements OnInit {
   authorImg = 'https://res.cloudinary.com/benie/image/upload/v1671555324/h02js8etvetdr5ctbmtf-removebg-preview_wge6nt.png';
@@ -238,8 +240,10 @@ export class ReadComponent implements OnInit {
 }
 
 @Component({
-  selector: 'bottom-sheet-overview-example-sheet',
-  templateUrl: 'share.html',
+    selector: 'bottom-sheet-overview-example-sheet',
+    templateUrl: 'share.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BottomSheetOverviewExampleSheet {
   storyLink = '';
@@ -266,8 +270,10 @@ export class BottomSheetOverviewExampleSheet {
 }
 
 @Component({
-  selector: 'follower-bottom-sheet',
-  templateUrl: 'follow.html',
+    selector: 'follower-bottom-sheet',
+    templateUrl: 'follow.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FollowerBottomSheet {
 
